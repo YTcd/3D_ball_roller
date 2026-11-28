@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5474269051010869720}
   - component: {fileID: 3009053881252647222}
   - component: {fileID: 8751039796684321419}
+  - component: {fileID: 4244906746072283541}
   m_Layer: 0
   m_Name: SpawnPoint
   m_TagString: Untagged
@@ -89,3 +90,15 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &4244906746072283541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2198642305792797765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 141dc5b3cf30b0044bfff028ccdb32a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint

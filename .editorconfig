@@ -171,6 +171,14 @@ csharp_new_line_before_else = true
 csharp_new_line_before_catch = true
 csharp_new_line_before_finally = true
 
+# 의미를 분명히 하는 괄호는 허용 (예: a + (b * c))
+dotnet_style_parentheses_in_arithmetic_binary_operators = always_for_clarity:silent
+dotnet_style_parentheses_in_other_binary_operators = always_for_clarity:silent
+dotnet_style_parentheses_in_relational_binary_operators = always_for_clarity:silent
+dotnet_style_parentheses_in_other_operators = never_if_unnecessary:silent
+# 우선순위가 같은 연산자끼리의 괄호도 흐리게 표시하지 않음
+dotnet_diagnostic.IDE0047.severity = none
+
 # using 정렬
 dotnet_sort_system_directives_first = true
 csharp_using_directive_placement = outside_namespace:suggestion

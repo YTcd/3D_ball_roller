@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -15,5 +16,67 @@ public class GameManager : MonoBehaviour
             }
             return instance;
         }
+    }
+
+    [SerializeField]
+    private float fallHeight = -10f;
+
+    // 씬을 넘어 유지되는 게임 전체 데이터
+    public int DeathCount { get; private set; }
+    public float PlayTime { get; private set; }
+
+    // 현재 씬 데이터 (씬이 로드될 때마다 다시 찾음)
+    private Player player;
+    private Rigidbody playerRigid;
+    private Vector3 spawnPosition;
+
+    void Awake()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    void OnDestroy()
+    {
+        if (instance == this)
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    void Update()
+    {
+        if (player == null) return;
+
+        PlayTime += Time.deltaTime;
+
+        if (player.transform.position.y < fallHeight)
+        {
+            DeathCount++;
+            Respawn();
+        }
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        player = FindFirstObjectByType<Player>();
+        if (player == null) return;
+        playerRigid = player.GetComponent<Rigidbody>();
+
+        SpawnPoint spawnPoint = FindFirstObjectByType<SpawnPoint>();
+        spawnPosition = spawnPoint != null ? spawnPoint.transform.position : player.transform.position;
+        Respawn();
+    }
+
+    private void Respawn()
+    {
+        playerRigid.linearVelocity = Vector3.zero;
+        playerRigid.angularVelocity = Vector3.zero;
+        playerRigid.position = spawnPosition;
+        player.transform.position = spawnPosition;
     }
 }
