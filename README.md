@@ -63,6 +63,8 @@
 - [ ] 낙사 판정 (일정 높이 아래로 떨어지면 `SpawnPoint`로 리스폰)
 - [ ] 재시작 = 현재 씬 다시 로드, 다음 레벨 = `buildIndex + 1` 로드 (마지막 레벨이면 처음으로)
 - [ ] 임시 `Level_01`을 만들어 `Level_00` → `Level_01` 전환 확인
+- [ ] (선택) 씬 전환 시 화면 페이드 아웃/인 (`GameManager`처럼 유지되는 Canvas에 검은 이미지)
+- [ ] (선택) Transition(로딩) 씬: 레벨 → 로딩 씬 → 다음 레벨, `LoadSceneAsync` 진행률 표시
 - [ ] (선택) 체크포인트
 - [ ] (선택) 진행도 저장 (`PlayerPrefs`로 해금된 레벨)
 - [ ] (나중에 검토) 공통 요소를 Bootstrap 씬에 두고 레벨 씬을 Additive 로드하는 방식

@@ -29,6 +29,7 @@ public class GameManager : MonoBehaviour
     private Player player;
     private Rigidbody playerRigid;
     private Vector3 spawnPosition;
+    private bool isLoading = false;
 
     void Awake()
     {
@@ -61,8 +62,19 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void CompleteLevel()
+    {
+        if (isLoading) return;
+        isLoading = true;
+
+        int nextIndex = (SceneManager.GetActiveScene().buildIndex + 1) % SceneManager.sceneCountInBuildSettings;
+        SceneManager.LoadSceneAsync(nextIndex);
+    }
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        isLoading = false;
+
         player = FindFirstObjectByType<Player>();
         if (player == null) return;
         playerRigid = player.GetComponent<Rigidbody>();
